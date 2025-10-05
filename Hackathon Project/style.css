@@ -1,0 +1,104 @@
+/* ---------- Global ---------- */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#f9f9f9; color:#222; scroll-behavior:smooth; }
+
+/* ---------- Loader ---------- */
+#loader {
+  position:fixed; inset:0; background:#fff; display:flex; justify-content:center; align-items:center; z-index:10;
+}
+.spinner {
+  width:50px; height:50px; border:5px solid #eee; border-top-color:#3b82f6; border-radius:50%; animation:spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Hero Section ---------- */
+.hero { height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(135deg, #d9f0ff, #ffffff); padding:1rem; }
+.hero h1 { font-size:3rem; color:#3b82f6; margin-bottom:10px; }
+.hero p { color:#444; margin-bottom:30px; font-size:1.2rem; }
+.icons-container { display:flex; gap:30px; flex-wrap:wrap; justify-content:center; }
+.icon-card { background:#fff; border-radius:15px; padding:20px; width:120px; box-shadow:0 4px 15px rgba(0,0,0,0.1); cursor:pointer; transition:transform 0.3s, box-shadow 0.3s; text-align:center; }
+.icon-card:hover { transform:scale(1.1); box-shadow:0 8px 25px rgba(0,0,0,0.2); }
+.icon-card img { width:60px; margin-bottom:10px; }
+
+/* ---------- Care Sections ---------- */
+.care-section { padding:80px 20px; text-align:center; }
+.care-section h2 { color:#3b82f6; margin-bottom:15px; font-size:2rem; }
+.care-section p { color:#555; margin-bottom:40px; font-size:1.1rem; }
+.care-cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.care-card { background:#e6f2ff; border-radius:15px; padding:25px; width:250px; box-shadow:0 4px 15px rgba(0,0,0,0.05); transition:transform 0.3s, box-shadow 0.3s; }
+.care-card:hover { transform:translateY(-8px); box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.care-card h3 { color:#3b82f6; margin-bottom:10px; }
+.care-card p { color:#333; font-size:0.95rem; }
+
+/* ---------- Testimonials ---------- */
+.testimonials {
+  background: #ffffff;
+  text-align: center;
+  padding: 80px 20px;
+}
+.testimonials h2 { color: #2b8c70; margin-bottom: 40px; }
+.testimonial-container {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+}
+.testimonial {
+  display: none;
+  opacity: 0;
+  transition: opacity 1s;
+}
+.testimonial.active {
+  display: block;
+  opacity: 1;
+}
+.testimonial p {
+  font-style: italic;
+  color: #444;
+  margin-bottom: 10px;
+}
+.testimonial h4 { color: #2b8c70; }
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #e8f9f3;
+  color: #555;
+}
+/* ---------- Scroll Animations ---------- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.5s ease-in forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+
+/* Chatbot */
+#chat-icon{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#b3e5fc,#c8facc);color:white;font-size:24px;width:60px;height:60px;border-radius:50%;display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:50;}
+.chat-modal{display:none;position:fixed;bottom:100px;right:30px;width:320px;background:white;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.2);flex-direction:column;overflow:hidden;z-index:51;}
+.chat-header{background:#3b82f6;color:white;padding:10px;display:flex;justify-content:space-between;align-items:center;}
+.chat-body{padding:10px;height:250px;overflow-y:auto;font-size:0.9rem;}
+#chat-input{width:calc(100% - 50px);border:none;border-top:1px solid #ddd;padding:10px;outline:none;}
+#voice-btn{width:40px;height:40px;border:none;background:#b3e5fc;cursor:pointer;font-size:18px;border-radius:50%;}
+
+/* Responsive */
+@media(max-width:768px){
+  .page-hero .heading{font-size:2.5rem;}
+  .page-hero .subheading{font-size:1.2rem;}
+  .tab-card{font-size:1.2rem;padding:20px 30px;}
+  .tip-card{min-width:160px;}
+  .testimonial-card{min-width:200px;}
+}
